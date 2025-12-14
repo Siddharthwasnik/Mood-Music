@@ -1,0 +1,222 @@
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+.all-container {
+  font-family: "Open Sans", sans-serif;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Background Animation */
+.background-image {
+  position: fixed;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  background-image: url(./assets/images/316370104-2667x1000.png);
+  background-color: #ffffff;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  animation: animatedBackground 50s linear infinite alternate;
+}
+
+@keyframes animatedBackground {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* Typography */
+h1 {
+  font-size: 100px;
+  padding-top: 15px;
+  font-family: "Megrim", cursive;
+  color: #e0ad3d;
+  text-shadow: -1px 0 #e0ad3d, 0 1px #e0ad3d, 1px 0 #e0ad3d, 0 -1px #e0ad3d;
+}
+
+#city-search-term {
+  font-size: 50px;
+  font-family: "Advent Pro", sans-serif;
+  color: #263238;
+}
+
+.weather-info {
+  font-weight: bold;
+  font-size: 25px;
+  padding-bottom: 10px;
+  color: #263238;
+}
+
+/* Status Colors */
+.low {
+  background-color: #1c8c22;
+  color: white;
+}
+
+.moderate {
+  background-color: #cf893a;
+  color: white;
+}
+
+.high {
+  background-color: tomato;
+  color: white;
+}
+
+/* Card Components */
+.card {
+  padding: 0;
+  margin: 0 20px 20px 0;
+  width: 300px;
+  max-width: 100%;
+  box-shadow: 10px 10px 8px rgba(0, 0, 0, 0.3);
+  float: left;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card-content {
+  background-color: #546e7a;
+}
+
+.city-container {
+  padding-bottom: 20px;
+}
+
+/* Spotify Widget */
+.spotify {
+  width: 550px;
+
+  height: 550px;
+  float: right;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+  border: 2px solid rgba(29, 185, 84, 0.3);
+}
+/* Icon */
+#icon {
+  padding-top: 10px;
+}
+
+/* Input Styles */
+input[type="text"],
+input[type="text"]:focus,
+input[type="text"]:active,
+input[type="text"]:target {
+  -webkit-text-fill-color: #ffcd3c;
+  transition: background-color 5000s ease-in-out 0s;
+  font-family: "Open Sans", sans-serif;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+#city-name,
+#city-name:focus,
+#city-name:active,
+#city-name:target {
+  background-color: transparent;
+  font-size: 30px;
+  color: #f0a500;
+  border-bottom: 2px solid #f0a500;
+}
+
+#city-name:focus {
+  border-bottom: 2px solid #f0a500;
+  box-shadow: 0 1px 0 0 #212121;
+}
+
+#city-name:focus + label {
+  color: #f0a500;
+  border-bottom: 2px solid #f0a500;
+}
+
+#city-name.valid {
+  border-bottom: 2px solid #f0a500;
+  box-shadow: 0 1px 0 0 #212121;
+}
+
+#city-name.invalid {
+  border: 2px solid red;
+  box-shadow: 0 1px 0 0 #212121;
+}
+
+#city-name.prefix.active {
+  color: #f0a500;
+}
+
+/* Button Styles */
+.search-btn {
+  background: linear-gradient(to right, #f0a500, #fee140);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0px 10px;
+  border-radius: 4px;
+}
+
+.search-btn:hover {
+  box-shadow: 10px 10px 8px rgba(0, 0, 0, 0.3);
+  transform: translateY(-2px);
+}
+
+.search-btn:active {
+  transform: translateY(0);
+}
+
+
+
+/* Responsive Design */
+@media screen and (max-width: 600px) {
+  h1 {
+    font-size: 50px;
+  }
+
+  .card {
+    float: none;
+    margin: auto;
+  }
+
+  .spotify {
+    float: none;
+    margin-bottom: 15px;
+  }
+
+  .spotify-wrapper {
+    text-align: center;
+    width: 100%;
+  }
+
+  input[type="text"],
+  input[type="text"]:focus,
+  input[type="text"]:active,
+  input[type="text"]:target {
+    font-size: 15px;
+  }
+
+  #city-search-term {
+    font-size: 30px;
+  }
+
+  #icon {
+    height: 40px;
+  }
+
+  .search-btn {
+    height: 35px;
+    margin-top: 10px;
+  }
+}
